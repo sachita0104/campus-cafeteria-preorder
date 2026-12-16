@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusBite — Kitchen Staff Live Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body class="kitchen-theme">
+  <!-- Top Command Header -->
+  <header class="topbar kitchen-topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="/" class="brand">
+          <span class="brand-icon" aria-hidden="true">👨‍🍳</span>
+          <div>
+            <span class="brand-name">CampusBite Kitchen</span>
+            <span class="brand-sub">Live Order Command Center</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="live-pill live-pill-dark" id="kitchen-sync-pill">
+          <span class="pulse-dot"></span>
+          <span id="kitchen-sync-text">LIVE • 3s Sync</span>
+        </span>
+        <span id="kitchen-clock" class="kitchen-clock">--:--:--</span>
+        <a href="/menu.html?table=5" target="_blank" rel="noopener" class="nav-ghost-link">
+          Student Menu ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="kitchen-container">
+    <!-- Daily Summary KPI Bar -->
+    <section class="kpi-grid" aria-label="Daily kitchen summary">
+      <article class="kpi-card">
+        <span class="kpi-label">Active Orders</span>
+        <strong id="kpi-active" class="kpi-value kpi-orange">0</strong>
+        <span class="kpi-sub">In queue or ready for pickup</span>
+      </article>
+
+      <article class="kpi-card">
+        <span class="kpi-label">Completed Orders</span>
+        <strong id="kpi-completed" class="kpi-value kpi-green">0</strong>
+        <span class="kpi-sub">Picked up today</span>
+      </article>
+
+      <article class="kpi-card">
+        <span class="kpi-label">Total Revenue</span>
+        <strong id="kpi-revenue" class="kpi-value kpi-amber">₹0</strong>
+        <span class="kpi-sub">Across all orders today</span>
+      </article>
+    </section>
+
+    <!-- Queue Controls & Filter Tabs -->
+    <section class="kitchen-controls">
+      <div class="kitchen-tabs" role="tablist" aria-label="Order queue filters">
+        <button type="button" class="k-tab active" data-filter="active">
+          Active Queue <span id="tab-count-active" class="tab-count">0</span>
+        </button>
+        <button type="button" class="k-tab" data-filter="completed">
+          Completed <span id="tab-count-completed" class="tab-count">0</span>
+        </button>
+        <button type="button" class="k-tab" data-filter="all">
+          All Orders <span id="tab-count-all" class="tab-count">0</span>
+        </button>
+      </div>
+
+      <button id="kitchen-refresh-btn" type="button" class="btn btn-outline-dark btn-sm">
+        ↻ Sync Now
+      </button>
+    </section>
+
+    <!-- Live Order Tickets Board -->
+    <section id="orders-board" class="orders-board" aria-live="polite">
+      <div class="kitchen-empty">Connecting to kitchen order feed...</div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="{{ url_for('static', filename='js/kitchen.js') }}"></script>
+</body>
+</html>

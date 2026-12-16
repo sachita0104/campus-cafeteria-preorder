@@ -1,0 +1,22 @@
+# Python virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Python cache and bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local runtime order storage (auto-generated when the app runs)
+orders.json
+
+# Environment variables
+.env
+
+# OS & editor files
+.DS_Store
+.vscode/
+.idea/
+*.swp

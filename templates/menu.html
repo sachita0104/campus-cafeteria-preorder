@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusBite — Student Menu &amp; Live Order</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body class="student-theme">
+  <!-- Sticky Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="/" class="brand">
+          <span class="brand-icon" aria-hidden="true">🍽️</span>
+          <div>
+            <span class="brand-name">CampusBite</span>
+            <span class="brand-sub">Student Ordering</span>
+          </div>
+        </a>
+        <span id="header-table-badge" class="table-badge">Table 5</span>
+      </div>
+
+      <div class="topbar-actions">
+        <a href="/kitchen.html" target="_blank" rel="noopener" class="nav-ghost-link" title="Open Kitchen Staff Dashboard">
+          Kitchen View ↗
+        </a>
+        <button id="cart-toggle-btn" type="button" class="btn btn-primary btn-sm cart-header-btn" aria-label="Open cart">
+          🛒 Cart <span id="header-cart-count" class="count-pill">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="student-container">
+    <!-- Live Order Tracking Bar (shown automatically once an order is active) -->
+    <section id="live-tracker-section" class="tracker-banner hidden" aria-live="polite">
+      <div class="tracker-top">
+        <div class="tracker-title-group">
+          <span class="tracker-live-tag">
+            <span class="pulse-dot"></span>
+            LIVE ORDER TRACKER
+          </span>
+          <h2 id="tracker-order-heading">Order #ORD-1001</h2>
+          <p id="tracker-order-meta" class="tracker-meta">Table 5 • ASAP (Now) • ₹0</p>
+        </div>
+
+        <div class="tracker-right-controls">
+          <span id="tracker-status-pill" class="status-badge status-received">Order Received</span>
+          <button id="tracker-dismiss-btn" type="button" class="btn-icon-close hidden" title="Start a fresh order">
+            New Order
+          </button>
+        </div>
+      </div>
+
+      <!-- Animated 3-Step Progress Stepper -->
+      <div class="progress-track-wrap">
+        <div class="progress-rail">
+          <div id="progress-fill" class="progress-fill" style="width: 16%;"></div>
+        </div>
+        <div class="progress-steps">
+          <div id="step-1" class="step-node active">
+            <div class="step-circle">1</div>
+            <span>Order Received</span>
+          </div>
+          <div id="step-2" class="step-node">
+            <div class="step-circle">2</div>
+            <span>Preparing in Kitchen</span>
+          </div>
+          <div id="step-3" class="step-node">
+            <div class="step-circle">3</div>
+            <span>Ready for Pickup</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tracker-footer-row">
+        <span id="tracker-items-summary" class="tracker-items-text"></span>
+        <span id="tracker-sync-time" class="tracker-sync-text">Auto-syncing every 3s</span>
+      </div>
+    </section>
+
+    <!-- Main Two-Column Layout: Menu (Left) + Persistent Cart Panel (Right on Desktop) -->
+    <div class="student-workspace">
+      <!-- Left: Filters + Menu Cards -->
+      <section class="menu-section">
+        <div class="menu-toolbar">
+          <div id="category-pills" class="category-pills" role="tablist" aria-label="Menu categories">
+            <button type="button" class="cat-pill active" data-category="All">All</button>
+            <button type="button" class="cat-pill" data-category="Breakfast">Breakfast</button>
+            <button type="button" class="cat-pill" data-category="Meals/Thali">Meals/Thali</button>
+            <button type="button" class="cat-pill" data-category="Snacks">Snacks</button>
+            <button type="button" class="cat-pill" data-category="Beverages">Beverages</button>
+          </div>
+
+          <div class="menu-subfilters">
+            <label class="veg-toggle">
+              <input id="veg-only-toggle" type="checkbox" />
+              <span class="veg-indicator-box" aria-hidden="true"><span class="veg-dot"></span></span>
+              <span>Pure Veg</span>
+            </label>
+
+            <input
+              id="menu-search"
+              type="search"
+              class="search-input"
+              placeholder="Search dosa, chai, thali..."
+              aria-label="Search menu items"
+            />
+          </div>
+        </div>
+
+        <!-- Menu Items Grid -->
+        <div id="menu-grid" class="menu-grid">
+          <div class="loading-state">Loading today's fresh campus menu...</div>
+        </div>
+      </section>
+
+      <!-- Right / Slide-over Interactive Cart Drawer -->
+      <div id="cart-backdrop" class="cart-backdrop hidden"></div>
+      <aside id="cart-drawer" class="cart-panel" aria-label="Your meal cart">
+        <div class="cart-panel-header">
+          <div>
+            <h2>Your Tray</h2>
+            <p id="cart-subtitle" class="muted-text">Ready to preorder</p>
+          </div>
+          <button id="cart-close-btn" type="button" class="cart-close-btn" aria-label="Close cart">✕</button>
+        </div>
+
+        <div id="cart-items-list" class="cart-items-list">
+          <div class="empty-cart">
+            <span class="empty-cart-emoji" aria-hidden="true">🍽️</span>
+            <p>Your tray is empty.</p>
+            <span>Tap <strong>Add to Cart</strong> on any dish to get started.</span>
+          </div>
+        </div>
+
+        <!-- Order Checkout Form -->
+        <form id="checkout-form" class="checkout-form">
+          <div class="form-row-two">
+            <div class="form-field">
+              <label for="student-name">Your Name</label>
+              <input id="student-name" type="text" placeholder="e.g. Riya Verma" required />
+            </div>
+            <div class="form-field">
+              <label for="roll-number">Roll No.</label>
+              <input id="roll-number" type="text" placeholder="e.g. 23CS104" required />
+            </div>
+          </div>
+
+          <div class="form-row-two">
+            <div class="form-field">
+              <label for="table-select">Table / Counter</label>
+              <select id="table-select">
+                <option value="Pickup Counter">Pickup Counter</option>
+                <option value="Table 1">Table 1</option>
+                <option value="Table 2">Table 2</option>
+                <option value="Table 3">Table 3</option>
+                <option value="Table 4">Table 4</option>
+                <option value="Table 5">Table 5</option>
+                <option value="Table 6">Table 6</option>
+                <option value="Table 7">Table 7</option>
+                <option value="Table 8">Table 8</option>
+                <option value="Table 9">Table 9</option>
+                <option value="Table 10">Table 10</option>
+                <option value="Table 11">Table 11</option>
+                <option value="Table 12">Table 12</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="pickup-slot">Pickup Slot</label>
+              <select id="pickup-slot">
+                <option value="ASAP (Now)">ASAP (Now)</option>
+                <option value="12:30 PM">12:30 PM</option>
+                <option value="1:00 PM">1:00 PM</option>
+                <option value="1:30 PM">1:30 PM</option>
+                <option value="4:30 PM">4:30 PM</option>
+                <option value="5:00 PM">5:00 PM</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="cart-totals">
+            <div class="total-line">
+              <span>Est. Prep Time</span>
+              <span id="cart-prep-time" class="prep-highlight">0 mins</span>
+            </div>
+            <div class="total-line grand-total">
+              <span>Total Payable</span>
+              <span id="cart-total-amount">₹0</span>
+            </div>
+          </div>
+
+          <div id="checkout-error" class="form-error hidden" role="alert"></div>
+
+          <button id="place-order-btn" type="submit" class="btn btn-primary btn-block" disabled>
+            Place Order • ₹0
+          </button>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Mobile Floating Bottom Cart Bar -->
+  <div id="mobile-cart-bar" class="mobile-cart-bar hidden">
+    <div class="mobile-cart-info">
+      <strong id="mobile-cart-summary">0 items • ₹0</strong>
+      <span>Tap to review &amp; place order</span>
+    </div>
+    <button id="mobile-open-cart-btn" type="button" class="btn btn-primary btn-sm">
+      View Tray →
+    </button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="{{ url_for('static', filename='js/student.js') }}"></script>
+</body>
+</html>
